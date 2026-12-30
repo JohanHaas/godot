@@ -171,8 +171,9 @@ struct GDScriptUtilityFunctionsDefinitions {
 					return;
 				}
 
-				GDFUNC_FAIL_COND_MSG(to - from > INT32_MAX, "Range too big.");
-				Error err = arr.resize(to - from);
+				uint64_t count = (uint64_t)to - (uint64_t)from;
+				GDFUNC_FAIL_COND_MSG(count > INT32_MAX, "Range too big.");
+				Error err = arr.resize(count);
 				GDFUNC_FAIL_COND_MSG(err != OK, "Cannot resize array.");
 
 				for (int64_t i = from; i < to; i++) {
@@ -203,27 +204,22 @@ struct GDScriptUtilityFunctionsDefinitions {
 				}
 
 				// Calculate how many.
-				int64_t count = 0;
+				uint64_t count = 0;
+				uint64_t step = (uint64_t)incr;
 				if (incr > 0) {
-					count = Math::division_round_up(to - from, incr);
+					uint64_t diff = (uint64_t)to - (uint64_t)from;
+					count = (diff - 1) / step + 1;
 				} else {
-					count = Math::division_round_up(from - to, -incr);
+					uint64_t diff = (uint64_t)from - (uint64_t)to;
+					count = (diff - 1) / (0 - step) + 1;
 				}
 
 				GDFUNC_FAIL_COND_MSG(count > INT32_MAX, "Range too big.");
 				Error err = arr.resize(count);
 				GDFUNC_FAIL_COND_MSG(err != OK, "Cannot resize array.");
 
-				if (incr > 0) {
-					int64_t idx = 0;
-					for (int64_t i = from; i < to; i += incr) {
-						arr[idx++] = i;
-					}
-				} else {
-					int64_t idx = 0;
-					for (int64_t i = from; i > to; i += incr) {
-						arr[idx++] = i;
-					}
+				for (uint64_t idx = 0; idx < count; idx++) {
+					arr[idx] = from + idx * step;
 				}
 
 				*r_ret = arr;

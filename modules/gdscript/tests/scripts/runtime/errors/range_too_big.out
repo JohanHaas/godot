@@ -1,0 +1,4 @@
+GDTEST_RUNTIME_ERROR
+>> SCRIPT ERROR at runtime/errors/range_too_big.gd:2 on subtest_range_too_big_2_args(): Error calling GDScript utility function "range()": Range too big.
+>> SCRIPT ERROR at runtime/errors/range_too_big.gd:5 on subtest_range_too_big_3_args(): Error calling GDScript utility function "range()": Range too big.
+>> SCRIPT ERROR at runtime/errors/range_too_big.gd:8 on subtest_range_too_big_3_args_rev(): Error calling GDScript utility function "range()": Range too big.
